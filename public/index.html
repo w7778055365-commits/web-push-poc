@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Web Push 本地验证</title>
+    <style>
+      body {
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        max-width: 720px;
+        margin: 2rem auto;
+        padding: 0 1rem;
+        line-height: 1.6;
+      }
+      pre {
+        background: #f4f4f4;
+        padding: 0.75rem;
+        border-radius: 6px;
+        min-height: 80px;
+      }
+      label {
+        display: block;
+        margin-top: 1rem;
+      }
+      input,
+      textarea,
+      button {
+        font: inherit;
+        padding: 0.5rem;
+        width: 100%;
+        margin-top: 0.25rem;
+      }
+      button {
+        width: auto;
+        cursor: pointer;
+      }
+      #status {
+        padding: 0.5rem 0;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>PWA Web Push 全流程 PoC</h1>
+    <p>
+      页面将注册 Service Worker、请求通知权限、向后台申请 VAPID 公钥并创建订阅，全部动作完成后即可使用下方表单发起推送。
+    </p>
+
+    <div id="status">正在检查浏览器能力…</div>
+
+    <section>
+      <h2>触发测试通知</h2>
+      <form id="triggerForm">
+        <label>
+          通知标题
+          <input name="title" value="新的工单待处理" />
+        </label>
+        <label>
+          通知内容
+          <textarea name="body" rows="2">系统检测到一条新的服务请求，点击查看详情。</textarea>
+        </label>
+        <label>
+          点击后跳转 URL
+          <input name="url" value="/" />
+        </label>
+        <button type="submit">向所有订阅发送推送</button>
+      </form>
+      <pre id="log"></pre>
+    </section>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
