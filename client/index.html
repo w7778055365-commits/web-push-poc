@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="zh">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Web Push 推送管理系统</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+        /* background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); */
+        min-height: 100vh;
+        padding: 2rem 1rem;
+      }
+
+      .container {
+        max-width: 900px;
+        margin: 0 auto;
+      }
+
+      .header {
+        text-align: center;
+      }
+
+      .header h1 {
+        margin-bottom: 0.5rem;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+      }
+
+      .header p {
+        font-size: 1.1rem;
+        opacity: 0.95;
+      }
+
+      .card {
+        background: white;
+        border-radius: 12px;
+        padding: 2rem;
+        margin-bottom: 1.5rem;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      }
+
+      .card h2 {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+        color: #333;
+        border-bottom: 2px solid #667eea;
+        padding-bottom: 0.5rem;
+      }
+
+      .status {
+        padding: 1rem;
+        border-radius: 8px;
+        margin-bottom: 1rem;
+        font-weight: 500;
+      }
+
+      .status.info {
+        background: #e3f2fd;
+        color: #1976d2;
+        border-left: 4px solid #1976d2;
+      }
+
+      .status.success {
+        background: #e8f5e9;
+        color: #388e3c;
+        border-left: 4px solid #388e3c;
+      }
+
+      .status.warning {
+        background: #fff3e0;
+        color: #f57c00;
+        border-left: 4px solid #f57c00;
+      }
+
+      .status.error {
+        background: #ffebee;
+        color: #d32f2f;
+        border-left: 4px solid #d32f2f;
+      }
+
+      .identifier-box {
+        background: #f5f5f5;
+        padding: 1rem;
+        border-radius: 8px;
+        margin: 1rem 0;
+        word-break: break-all;
+      }
+
+      .identifier-box label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        color: #666;
+      }
+
+      .identifier-box .id-value {
+        font-family: 'Courier New', monospace;
+        font-size: 0.95rem;
+        color: #667eea;
+        background: white;
+        padding: 0.75rem;
+        border-radius: 4px;
+        border: 1px dashed #667eea;
+      }
+
+      .btn-group {
+        display: flex;
+        gap: 1rem;
+        margin-top: 1rem;
+      }
+
+      button {
+        flex: 1;
+        padding: 0.875rem 1.5rem;
+        font-size: 1rem;
+        font-weight: 600;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      }
+
+      button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      }
+
+      button:active {
+        transform: translateY(0);
+      }
+
+      button:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        transform: none !important;
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+      }
+
+      .btn-danger {
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        color: white;
+      }
+
+      .btn-success {
+        background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        color: white;
+      }
+
+      .form-group {
+        margin-bottom: 1rem;
+      }
+
+      .form-group label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        color: #333;
+      }
+
+      .form-group input,
+      .form-group textarea {
+        width: 100%;
+        padding: 0.75rem;
+        font-size: 1rem;
+        border: 2px solid #e0e0e0;
+        border-radius: 8px;
+        font-family: inherit;
+        transition: border-color 0.3s ease;
+      }
+
+      .form-group input:focus,
+      .form-group textarea:focus {
+        outline: none;
+        border-color: #667eea;
+      }
+
+      .form-group textarea {
+        resize: vertical;
+        min-height: 80px;
+      }
+
+      .log-container {
+        background: #1e1e1e;
+        color: #d4d4d4;
+        padding: 1rem;
+        border-radius: 8px;
+        max-height: 300px;
+        overflow-y: auto;
+        font-family: 'Courier New', monospace;
+        font-size: 0.875rem;
+        line-height: 1.6;
+      }
+
+      .log-container:empty::before {
+        content: '暂无日志...';
+        color: #666;
+      }
+
+      .log-entry {
+        margin-bottom: 0.5rem;
+        padding: 0.25rem 0;
+      }
+
+      .log-time {
+        color: #4ec9b0;
+      }
+
+      .log-success {
+        color: #4ec9b0;
+      }
+
+      .log-error {
+        color: #f48771;
+      }
+
+      .subscriptions-list {
+        background: #f5f5f5;
+        padding: 1rem;
+        border-radius: 8px;
+        max-height: 250px;
+        overflow-y: auto;
+      }
+
+      .subscription-item {
+        background: white;
+        padding: 0.875rem;
+        margin-bottom: 0.5rem;
+        border-radius: 6px;
+        border-left: 3px solid #667eea;
+      }
+
+      .subscription-item:last-child {
+        margin-bottom: 0;
+      }
+
+      .subscription-id {
+        font-family: 'Courier New', monospace;
+        color: #667eea;
+        font-weight: 600;
+        margin-bottom: 0.25rem;
+      }
+
+      .subscription-meta {
+        font-size: 0.85rem;
+        color: #666;
+      }
+
+      .empty-state {
+        text-align: center;
+        padding: 2rem;
+        color: #999;
+      }
+
+      @media (max-width: 768px) {
+        .header h1 {
+          font-size: 1.8rem;
+        }
+
+        .btn-group {
+          flex-direction: column;
+        }
+
+        button {
+          width: 100%;
+        }
+
+        .card {
+          padding: 1.5rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1>🔔 Web Push 推送管理</h1>
+      </div>
+
+      <!-- 状态卡片 -->
+      <div class="card">
+        <h2>📊 当前状态</h2>
+        <div id="status" class="status info">正在检查浏览器支持...</div>
+        
+        <div id="identifierBox" class="identifier-box" style="display: none;">
+          <label>浏览器唯一标识（MD5）</label>
+          <div class="id-value" id="identifier">-</div>
+        </div>
+
+        <div class="btn-group">
+          <button id="subscribeBtn" class="btn-primary" disabled>
+            订阅推送通知
+          </button>
+          <button id="unsubscribeBtn" class="btn-danger" disabled>
+            取消订阅
+          </button>
+        </div>
+      </div>
+
+      <!-- 广播推送 -->
+      <div class="card">
+        <h2>📢 广播推送（向所有订阅者）</h2>
+        <form id="broadcastForm">
+          <div class="form-group">
+            <label>通知标题</label>
+            <input type="text" name="title" value="新的工单待处理" required />
+          </div>
+          <div class="form-group">
+            <label>通知内容</label>
+            <textarea name="body" required>系统检测到一条新的服务请求，点击查看详情。</textarea>
+          </div>
+          <div class="form-group">
+            <label>点击后跳转 URL</label>
+            <input type="text" name="url" value="/" required />
+          </div>
+          <button type="submit" class="btn-success">发送广播推送</button>
+        </form>
+      </div>
+
+      <!-- 定向推送 -->
+      <div class="card">
+        <h2>🎯 定向推送（向指定浏览器）</h2>
+        <form id="targetedForm">
+          <div class="form-group">
+            <label>目标浏览器标识（MD5）</label>
+            <input type="text" name="targetIdentifier" placeholder="输入32位MD5标识" required pattern="[a-f0-9]{32}" />
+          </div>
+          <div class="form-group">
+            <label>通知标题</label>
+            <input type="text" name="title" value="您有一条专属消息" required />
+          </div>
+          <div class="form-group">
+            <label>通知内容</label>
+            <textarea name="body" required>这是一条只发送给您的推送消息。</textarea>
+          </div>
+          <div class="form-group">
+            <label>点击后跳转 URL</label>
+            <input type="text" name="url" value="/" required />
+          </div>
+          <button type="submit" class="btn-success">发送定向推送</button>
+        </form>
+      </div>
+
+      <!-- 订阅列表 -->
+      <div class="card">
+        <h2>📋 所有订阅列表</h2>
+        <button id="refreshBtn" class="btn-primary" style="margin-bottom: 1rem;">刷新列表</button>
+        <div id="subscriptionsList" class="subscriptions-list">
+          <div class="empty-state">点击刷新按钮加载订阅列表</div>
+        </div>
+      </div>
+
+      <!-- 日志 -->
+      <div class="card">
+        <h2>📝 操作日志</h2>
+        <div id="log" class="log-container"></div>
+      </div>
+    </div>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
+

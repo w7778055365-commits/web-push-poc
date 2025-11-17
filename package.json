@@ -1,17 +1,31 @@
 {
   "name": "web-push-poc",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
-  "description": "本地 PWA Web Push 测试项目",
+  "description": "Web Push 推送管理系统 - 前后端分离 + MySQL 数据库",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "nodemon server.js",
+    "dev": "nodemon server.js",
+    "httpsStart": "ngrok http 4000"
   },
   "engines": {
     "node": ">=18"
   },
   "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
     "express": "^4.19.2",
+    "mysql2": "^3.6.5",
     "web-push": "^3.6.7"
-  }
+  },
+  "keywords": [
+    "web-push",
+    "pwa",
+    "push-notification",
+    "mysql",
+    "service-worker"
+  ],
+  "author": "",
+  "license": "MIT"
 }
