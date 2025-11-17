@@ -5,9 +5,10 @@
   "description": "Web Push 推送管理系统 - 前后端分离 + MySQL 数据库",
   "main": "server.js",
   "scripts": {
-    "start": "nodemon server.js",
+    "start": "node server.js",
     "dev": "nodemon server.js",
-    "httpsStart": "ngrok http 4000"
+    "frontend:dev": "cd frontend && npm run dev",
+    "frontend:build": "cd frontend && npm run build"
   },
   "engines": {
     "node": ">=18"

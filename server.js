@@ -1,3 +1,4 @@
+// 加载环境变量
 require('dotenv').config();
 // Web Push 后端服务 - 支持 MySQL 数据库存储
 const path = require("path");

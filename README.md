@@ -21,9 +21,14 @@
 - **MySQL2**：数据库连接和操作
 - **web-push**：Web Push 协议实现
 - **cors**：跨域资源共享支持
+- **dotenv**：环境变量管理
 
 ### 前端
-- **原生 JavaScript**：无框架依赖
+- **React 18**：现代化 UI 框架
+- **TypeScript**：类型安全
+- **Material-UI (MUI)**：优秀的 UI 组件库
+- **Axios**：HTTP 客户端
+- **Vite**：快速的构建工具
 - **Service Worker**：PWA 核心技术
 - **Push API**：浏览器推送 API
 - **Notification API**：通知 API
@@ -40,15 +45,23 @@
 
 ## 🚀 快速开始
 
-### 1. 安装依赖
+### 1. 安装后端依赖
 
 ```bash
 npm install
 ```
 
+### 2. 安装前端依赖
+
+```bash
+cd frontend
+npm install
+cd ..
+```
+
 > 📱 **手机测试提示：** 如需在手机上测试，请查看 [HTTPS_SETUP.md](./HTTPS_SETUP.md) 配置 HTTPS 环境（推荐使用 ngrok）
 
-### 2. 配置数据库
+### 3. 配置数据库
 
 确保 MySQL 服务已启动，然后配置数据库连接信息。
 
@@ -81,20 +94,40 @@ const dbConfig = {
 };
 ```
 
-### 3. 启动服务
+### 4. 启动服务
+
+**方式一：开发模式（推荐）**
+
+前端和后端分别启动，支持热更新：
 
 ```bash
+# 终端1：启动后端
+npm run dev
+
+# 终端2：启动前端
+npm run frontend:dev
+```
+
+然后访问：`http://localhost:3000`
+
+**方式二：生产模式**
+
+先构建前端，然后启动后端：
+
+```bash
+# 构建前端
+npm run frontend:build
+
+# 启动后端
 npm start
 ```
+
+然后访问：`http://localhost:4000`
 
 服务启动后会自动：
 - 创建数据库（如果不存在）
 - 创建 `subscriptions` 表（如果不存在）
 - 生成 VAPID 密钥（如果不存在）
-
-### 4. 访问应用
-
-打开浏览器访问：`http://localhost:4000`
 
 ## 📚 API 接口文档
 
@@ -314,15 +347,29 @@ MD5(endpoint + p256dh + auth)
 
 ```
 web-push-poc/
-├── client/                 # 前端代码
-│   ├── index.html         # 主页面
-│   ├── app.js             # 前端逻辑
-│   └── sw.js              # Service Worker
+├── frontend/               # React 前端源码
+│   ├── src/
+│   │   ├── components/    # React 组件
+│   │   ├── services/      # API 服务
+│   │   ├── types/         # TypeScript 类型
+│   │   ├── utils/         # 工具函数
+│   │   ├── App.tsx        # 主应用
+│   │   └── main.tsx       # 入口文件
+│   ├── public/
+│   │   ├── sw.js          # Service Worker
+│   │   └── manifest.json  # PWA 配置
+│   ├── package.json       # 前端依赖
+│   ├── tsconfig.json      # TypeScript 配置
+│   └── vite.config.ts     # Vite 配置
+├── client/                 # 前端构建输出（生产用）
 ├── server/                 # 后端代码
 │   └── db.js              # 数据库操作模块
 ├── server.js              # 后端主程序
-├── package.json           # 项目配置
+├── package.json           # 后端依赖
+├── .env                   # 环境变量配置
 ├── vapid-keys.json        # VAPID 密钥（自动生成）
+├── database.sql           # 数据库初始化脚本
+├── HTTPS_SETUP.md         # HTTPS 配置指南
 └── README.md              # 说明文档
 ```
 
@@ -409,3 +456,4 @@ MIT License
 ---
 
 **享受推送通知的乐趣！** 🎉
+
